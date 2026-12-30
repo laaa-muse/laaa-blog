@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BlogPost title="文章" description={SITE_DESCRIPTION}>
+  <h1>文章</h1>
+  <ul>
+    {posts.map((post) => (
+      <li><a href={`/blog/${post.id}/`}>{post.data.title}</a> — {post.data.pubDate.toLocaleDateString('zh-CN')}<p>{post.data.description}</p></li>
+    ))}
+  </ul>
+</BlogPost>
